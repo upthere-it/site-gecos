@@ -17,8 +17,8 @@ let argEnv = (argEnvIndex !== -1 && process.argv[argEnvIndex + 1]) || "prod";
 
 const RUN_ENV_MAP = {
     local: { instances: 1, max_memory_restart: "300M" },
-    dev: { instances: 2, max_memory_restart: "400M" },
-    prod: { instances: 4, max_memory_restart: "1000M" },
+    dev: { instances: 1, max_memory_restart: "400M" },
+    prod: { instances: 1, max_memory_restart: "1000M" },
 };
 if (!(argEnv in RUN_ENV_MAP)) argEnv = "prod";
 const env = RUN_ENV_MAP[argEnv];
@@ -54,8 +54,8 @@ module.exports = {
             name: `${FRONTEND_PORT}.site-gecos`,
             script: "node_modules/next/dist/bin/next",
             args: "start",
-            exec_mode: "cluster",
-            instances: env.instances,
+            exec_mode: "fork",
+            instances: 1,
             max_memory_restart: env.max_memory_restart,
             env_local: {
                 NODE_ENV: "development",
